@@ -225,6 +225,7 @@ const luLevel = document.getElementById('luLevel');
 const luBonus = document.getElementById('luBonus');
 
 let W, H;
+let leveledThisLevel = false;
 function resize(){ W = c.width = Math.min(innerWidth, 620); H = c.height = innerHeight; }
 addEventListener('resize', resize); resize();
 
@@ -360,7 +361,7 @@ let state;
 let shieldTime, coinSpawnT, powerupSpawnT;
 let fireCooldown;
 let weapon;
-let ammo;
+let ammo = START_AMMO;
 let level;
 let levelScore;
 let totalScore;
@@ -929,6 +930,15 @@ document.getElementById('installBtn').addEventListener('click', async () => {
 window.addEventListener('appinstalled', () => {
   document.getElementById('installBtn').style.display = 'none';
 });
+document.getElementById('play').addEventListener('click', () => {
+  state = 'play';
+  hud.style.display = 'block';
+  msg.style.display = 'block';
+  gameBtns.style.display = 'block';
+  ammo = START_AMMO;
+  elAmmo.textContent = ammo;
+});
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
 }
